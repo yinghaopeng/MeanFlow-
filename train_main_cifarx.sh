@@ -1,0 +1,24 @@
+CUDA_VISIBLE_DEVICES=2,3 accelerate launch --multi_gpu --main_process_port 29503\
+    train_cifarx.py \
+    --exp-name "meanflow_cifar10" \
+    --output-dir "work_dir_cifar10" \
+    --dataset-type "cifar10" \
+    --data-dir "./data" \
+    --model "SiT-B/4" \
+    --resolution 32 \
+    --batch-size 128 \
+    --allow-tf32 \
+    --mixed-precision "bf16" \
+    --epochs 200 \
+    --num-classes 10 \
+    --path-type "linear" \
+    --weighting "adaptive" \
+    --time-sampler "logit_normal" \
+    --time-mu -0.4 \
+    --time-sigma 1.0 \
+    --ratio-r-not-equal-t 0.25 \
+    --adaptive-p 1.0 \
+    --cfg-omega 3.0 \
+    --cfg-kappa 0.0 \
+    --cfg-min-t 0.0 \
+    --cfg-max-t 1.0
